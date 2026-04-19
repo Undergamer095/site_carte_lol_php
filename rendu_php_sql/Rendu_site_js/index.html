@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+</head> 
+<body>
+    <header>
+    <div>
+        <img class="logo" src="Images/logo_lol.png" alt="League of legend logo">
+    </div>
+    <!--Permettre de faire une recherche sur le site-->
+    <div class="recherche1">
+         <input type="search" placeholder="Rechercher...">
+    </div>
+    <div class="menu_header">
+        <!--Menu header en forme de liste-->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#Services">Services</a></li>
+                <li><a href="#Contact">Contact</a></li>
+                <li id="menu-register"><a href="register.html">Register</a></li>
+                <li id="menu-login"><a href="login.html">Log in</a></li>
+                <li id="menu-account" style="display: none;"><a href="account.html">Comptes</a></li>
+            </ul>
+            <form action="librairie/src/logout.php" method="POST" class="logout-form">
+                    <button type="submit" class="logout-button">Se deconnecter</button>
+                </form>
+        </nav>
+    </div>
+    <button class="button"><img src="Images/logo_sombre.png" alt=""></button>
+    <button class="menu_button">☰</button>
+    </header>
+    <main>
+        <div class="menu_main">
+            <!--Menu main en forme de site-->
+                <ul>
+                    <li><a href="https://riftbound.leagueoflegends.com/en-us/tcg-cards/">Cartes</a></li>
+                    <li><a href="http://localhost/Rendu_site_js/cartes_prix.html">Prix des cartes</a></li>
+                    <li><a href="#Extensions">Extensions</a></li>
+                    <li><a href="https://riftbound.leagueoflegends.com/en-us/news/">Nouveauté</a></li>
+                </ul>
+        </div>
+        <div class="carte">
+            <!-- Slider main container -->
+             <div class="swiper swiper-cartes">
+                <!-- Additional required wrapper -->
+                 <div class="swiper-wrapper">
+                    <!-- Slides -->
+                     <div class="swiper-slide"><a href="Images/annie.jpg" class="glightbox" data-gallery="cartes"><img src="Images/annie.jpg"></a></div>
+                     <div class="swiper-slide"><a href="Images/jinx.webp" class="glightbox" data-gallery="cartes"><img src="Images/jinx.webp"></a></div>
+                     <div class="swiper-slide"><a href="Images/Maitre_yi.jpg" class="glightbox" data-gallery="cartes"><img src="Images/Maitre_yi.jpg"></a></div>
+                     <div class="swiper-slide"><a href="Images/leona.webp" class="glightbox" data-gallery="cartes"><img src="Images/leona.webp"></a></div>
+                     <div class="swiper-slide"><a href="Images/kaisa.webp" class="glightbox" data-gallery="cartes"><img src="Images/kaisa.webp"></a></div>
+                     <div class="swiper-slide"><a href="Images/yasuo.webp" class="glightbox" data-gallery="cartes"><img src="Images/yasuo.webp"></a></div>
+                </div>
+                 <div class="swiper-button-prev"></div>
+                 <div class="swiper-button-next"></div>
+            </div>
+    </div>
+        <div class="citation">
+            <div class="swiper swiper-citations">
+                <!-- Additional required wrapper -->
+                 <div class="swiper-wrapper">
+                    <!-- Slides -->
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/annie">« Mon doudou est plus gros que le tien ! » </a>  <h2>Annie</h2></h1></div>
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/jinx">« Ta ta ta ta ta ta ta ta ta ta ta... » </a><h2>Jinx</h2></h1></div>
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/masteryi"> « Ne laissez pas la fierté vous aveugler. »</a>  <h2>Maître Yi</h2></h1></div>
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/leona/">« Le soleil guide ma lame. »</a> <h2>Leona</h2></h1></div>
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/kaisa/">« Survivre, c'est vivre. »</a><h2>Kai'sa</h2></h1></div>
+                     <div class="swiper-slide"><h1><a href="https://www.leagueoflegends.com/fr-fr/champions/yasuo/">« La mort est comme le vent, toujours à mes côtés. »</a><h2>Yasuo</h2></h1></div>
+                </div>
+                 <div class="swiper-button-prev"></div>
+                 <div class="swiper-button-next"></div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div class="logo_footer1">
+            <a href="https://www.linkedin.com/in/mathis-chollet-297717382"><img src="Images/linkedin-logo.webp" alt="Logo LinkedIn"></a>
+        </div>
+        <div class="logo_footer2">
+            <a href="https://www.riotgames.com/en"><img src="Images/logo_riot.png" alt="Logo Riot"></a>
+        </div>
+        <div class="credit">
+            <h1>Site crée par Mathis</h1>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script src="main.js"></script>
+    <script src="note.js"></script>
+<script>
+        fetch('librairie/src/get_user.php')
+        .then(response => response.json())
+        .then(data => {
+            const logoutForm = document.querySelector('.logout-form');
+            const registerLink = document.getElementById('menu-register');
+            const loginLink = document.getElementById('menu-login');
+            const accountLink = document.getElementById('menu-account');
+            const header = document.querySelector('header'); 
+            
+            if(data.pseudo) {
+                const divGestion = document.createElement('div');
+                divGestion.className = 'bienvenue-user';
+                divGestion.innerHTML = `Bienvenue, <strong>${data.pseudo}</strong> !`;
+                header.appendChild(divGestion);
+                
+                // Affichage/Masquage des éléments du menu
+                logoutForm.style.display = 'block';
+                if(accountLink) accountLink.style.display = 'block';
+                if(registerLink) registerLink.style.display = 'none';
+                if(loginLink) loginLink.style.display = 'none';
+                
+            } else {
+                // Utilisateur non connecté
+                logoutForm.style.display = 'none';
+                if(accountLink) accountLink.style.display = 'none';
+                if(registerLink) registerLink.style.display = 'block';
+                if(loginLink) loginLink.style.display = 'block';
+            }
+        })
+        .catch(error => console.error('Erreur:', error));
+    </script>
+</body>
+</html>

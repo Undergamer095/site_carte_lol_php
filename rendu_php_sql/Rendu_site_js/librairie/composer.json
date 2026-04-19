@@ -1,0 +1,11 @@
+{
+    "name": "mathi/librairie",
+    "autoload": {
+        "psr-4": {
+            "Mathi\\Librairie\\": "src/"
+        }
+    },
+    "require": {
+        "guzzlehttp/guzzle": "^7.10"
+    }
+}

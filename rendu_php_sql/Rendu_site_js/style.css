@@ -1,0 +1,340 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+body{
+    background-image: url(Images/faille_invocateur.webp);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    font-family: 'Segoe UI', sans-serif;
+}
+    /*Header*/
+    header {
+        height: auto; 
+        background: transparent; 
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+        margin: 0;
+    }
+.bienvenue-user {
+    background-color: #0e0e0e;
+    position: absolute;
+    top: 20px;
+    right: 80px; 
+    color: #C8AA6E;
+    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+.gestion-compte {
+    background: rgba(200, 170, 110, 0.1);
+    border: 1px solid #C8AA6E;
+    padding: 10px;
+    margin: 10px;   
+    border-radius: 5px;
+    color: #C8AA6E;
+}
+.gestion-compte input {
+    padding: 5px;
+    background: #000;
+    border: 1px solid #C8AA6E;
+    color: white;
+}
+    .recherche1{
+        margin-left: 50px;
+        display:flex;
+        justify-content: center;
+    }
+    .recherche1 input {
+        width: 400px;
+        height: auto;
+        border-radius: 50px;
+        border: 2px solid #C8AA6E;
+        font-size: 50px;
+        text-align: center;
+    }
+
+    .logo{
+        justify-content: flex-start;
+        object-fit:contain;
+        width: 150px;
+        animation: Apparition_logo 1s ease forwards;
+}
+
+@keyframes Apparition_logo {
+    from { opacity: 0;
+         transform: rotate(-180deg) scale(0.5); }
+    to   { opacity: 1;
+         transform: rotate(0deg) scale(1); }
+}
+    /* Menu pour le header*/
+    .menu_header{
+        position: fixed;
+        top: 0;
+        right: 0;
+        transition-duration:1s;
+        transition-property: transform;
+        transform: translateX(100%);
+        flex-direction: column;
+        width: 300px;
+        height: 100%;
+        background-color: black;
+        z-index: 999;
+    }
+    .menu_header.active {
+        transform: translateX(0);
+    }
+    .menu_header ul{
+        display: flex;
+        margin-top: 30px;
+        flex-direction: column;
+        place-items: center;
+        list-style: none;
+    }
+    .menu_header a{
+        text-decoration: none;
+        color:#C8AA6E;
+        font-size: 30px;
+        text-shadow: 1px 1px 3px black;
+    }
+    .menu_header a:hover{
+        opacity:0.6 ;
+    }
+    .logout-form {
+    position: absolute;
+    bottom: 20px;   
+    right: 20px;    
+    margin: 0;
+}
+
+
+.logout-button {
+    background-color: #C8AA6E;
+    color: #0e0e0e;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.logout-button:hover {
+    background-color: #a38953;
+}
+    /*Boutton menu sombre*/
+    .button img{
+        width: 40px;
+        height: auto;
+        margin-left: 50px;
+    }
+    .button{
+        z-index: 999;
+        border: none;
+        background: none;
+        cursor: pointer;
+        transition:opacity 0.2s ease-in-out, transform 0.5s ease-in-out ;
+
+        &:hover{
+            opacity: 0.6;
+            transform: scale(1.15);
+        }
+    }
+    /*Bouton menu burger*/
+    .menu_button{
+        z-index:9999;
+        font-size: 40px;
+        color: white;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin: 0;
+        padding-right:20px ;
+    }
+    .menu_button:hover{
+        opacity: 0.6;
+    }
+/* Main*/
+
+/* Menu pour le main*/
+.menu_main ul{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 50px auto;
+    width: 90%;
+    list-style: none;
+    animation: Apparition 0.6s ease forwards;
+}
+@keyframes Apparition {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.menu_main a{
+    text-decoration: none;
+    background-color: transparent;
+    color:#C8AA6E;
+    font-size: 30px;
+    text-shadow: 1px 1px 3px black;
+}
+.menu_main a:hover{
+    opacity: 0.6;
+}
+/*Image carte main*/
+.carte {
+  display: flex;
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(61, 61, 61);
+  padding: 0 60px;
+}
+/*Citation des personnages*/
+.citation {
+  display: flex;
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(61, 61, 61);
+  padding: 0 60px;
+}
+.citation a{
+    text-decoration: none;
+    color:#C8AA6E;
+    text-shadow: 1px 1px 2px black;
+    font-size: 20px;
+}
+.citation h2{
+    margin-right: 50px;
+    font-size: 10px;
+    margin-top: 20px;
+}
+.citation a:hover{
+    opacity: 0.6;
+}
+/*footer*/
+footer{
+    width: 100%;
+   display: flex;
+   align-items: center;
+   justify-content: space-around;
+   padding: 10px 30px;
+   animation: FooterMonte 0.8s ease forwards;
+}
+@keyframes FooterMonte {
+    from { opacity: 0;
+         transform: translateY(40px); }
+    to   { opacity: 1; 
+        transform: translateY(0); }
+}
+/*logo LinkedIn*/
+.logo_footer1 img{
+
+    object-fit: contain;
+    max-height: 60px;
+    width: auto;
+}
+.logo_footer1 a:hover{
+    opacity: 0.6;
+}
+/*logo Riot*/
+.logo_footer2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.logo_footer2 img{
+    object-fit: contain;
+    max-height: 60px;
+    width: auto;
+}
+.logo_footer2 img:hover {
+  transform: scale(1.05);
+}
+.credit h1{
+    font-size: 10px;
+    text-align: right;
+    color: #C8AA6E;
+    text-shadow: 1px 1px 2px black;
+}
+.dark_mode{
+    background-image: none;
+    background-color: #0e0e0e;
+    color: #C8AA6E;
+}
+.dark_mode .carte,
+.dark_mode .citation {
+    background-color: #0e0e0e;
+}
+.dark_mode .button{
+    filter: invert(1) hue-rotate(180deg);
+}
+.dark_mode .menu_button{
+    color:#C8AA6E
+}
+/*Le swiper avec les flèches*/
+.swiper-cartes, .swiper-citations {
+  width: 100%;
+}
+.swiper-cartes {
+  height: 600px;
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+}
+.swiper-citations {
+  height: auto;
+}
+.swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.swiper-button-next, .swiper-button-prev {
+    color: #C8AA6E;
+}
+.swiper-slide a img {
+    transition: transform 0.3s ease-in-out;
+  &:hover {
+    transform: scale(1.25);
+  }
+}
+.swiper-cartes .swiper-wrapper{
+    animation-name:scroll;
+    animation-duration: 2s;
+}
+/*animation debut cartes*/
+@keyframes scroll{
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-66.6%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+
+}
+.swiper-slide a{
+    padding-left: 20px;
+    display: block;
+    transition: color 0.3s ease-in-out, transform 0.5s ease-in-out;
+
+    &:hover{
+        color:#375591;
+        transform: scale(1.05);
+    }
+}

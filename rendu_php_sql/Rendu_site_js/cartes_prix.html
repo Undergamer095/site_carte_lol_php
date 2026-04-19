@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <title>Prix des cartes Riftbound</title>
+    <style>
+        * { box-sizing: border-box;
+             margin: 0; 
+             padding: 0; }
+
+        body {
+            background-color: #0e0e0e;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+        }
+
+        .card {
+            place-items: center;
+            border: 1px solid #C8AA6E;
+            border-radius: 8px;
+            padding: 15px;
+            color: #C8AA6E;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <div>
+        <img class="logo" src="Images/logo_lol.png" alt="League of legend logo">
+    </div>
+    <!--Permettre de faire une recherche sur le site-->
+    <div class="recherche1">
+         <input type="search" placeholder="Rechercher...">
+    </div>
+    <div class="menu_header">
+        <!--Menu header en forme de liste-->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#Services">Services</a></li>
+                <li><a href="#Contact">Contact</a></li>
+                <li id="menu-register"><a href="register.html">Register</a></li>
+                <li id="menu-login"><a href="login.html">Log in</a></li>
+
+            </ul>
+        </nav>
+    </div>
+    <button class="button"><img src="Images/logo_sombre.png" alt=""></button>
+    <button class="menu_button">☰</button>
+    </header>
+    <div id="cartes"></div>
+     <footer>
+        <div class="logo_footer1">
+            <a href="https://www.linkedin.com/in/mathis-chollet-297717382"><img src="Images/linkedin-logo.webp" alt="Logo LinkedIn"></a>
+        </div>
+        <div class="logo_footer2">
+            <a href="https://www.riotgames.com/en"><img src="Images/logo_riot.png" alt="Logo Riot"></a>
+        </div>
+        <div class="credit">
+            <h1>Site crée par Mathis</h1>
+        </div>
+    </footer>
+    <script>
+        fetch('librairie/src/cartes2.php') 
+            .then(response =>{
+                if (!response.ok){
+                    throw new Error('Erreur de reseau ou API');
+                }
+                return response.json();
+            } )
+            .then(data => {
+                const div = document.getElementById('cartes');
+                data.data.forEach(card => {
+                    div.innerHTML += `
+                        <div class="card">
+                            <h3>${card.name}</h3>
+                            <p>${card.set_name}</p>
+                            <p>${card.rarity}</p>
+                            <p>$${card.variants[0].price}</p>
+                        </div>
+                    `;
+                });
+            })
+            .catch(error => {
+                document.getElementById('cartes').innerText = "Erreur lors de la récupération des données";
+            });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

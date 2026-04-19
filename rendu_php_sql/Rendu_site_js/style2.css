@@ -1,0 +1,283 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-image: url('Images/faille_invocateur.webp');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    background-color: #010a13;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease;
+}
+
+/* --- HEADER --- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 30px;
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid #C8AA6E;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 80px;
+    z-index: 2000;
+}
+
+.logo {
+    width: 80px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg); 
+}
+
+.recherche1 input {
+    width: 350px;
+    height: 35px;
+    border-radius: 20px;
+    border: 2px solid #C8AA6E;
+    text-align: center;
+    background: white;
+    transition: 0.3s ease;
+}
+
+.recherche1 input:focus {
+    box-shadow: 0px 0px 15px #C8AA6E;
+    width: 380px;
+    outline: none;
+}
+
+/* --- BOUTONS HEADER --- */
+.button, .menu_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.button:hover {
+    filter: brightness(1.5);
+    transform: scale(1.2);
+}
+
+.button img {
+    width: 30px;
+    height: 30px;
+}
+
+.menu_button {
+    color: white;
+    font-size: 35px;
+    z-index: 4000; 
+}
+
+.menu_button:hover {
+    color: #C8AA6E;
+    transform: scale(1.2);
+}
+
+/* --- MENU LATÉRAL (BURGER) --- */
+.menu_header {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    width: 300px;
+    height: 100vh; 
+    background-color: rgba(0, 0, 0, 0.98);
+    z-index: 3000; 
+    transform: translateX(300px); /* Caché à droite */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding-top: 100px;
+    border-left: 2px solid #C8AA6E;
+}
+
+.menu_header.active {
+    transform: translateX(0px); 
+}
+
+.menu_header ul {
+    list-style: none;
+    padding-left: 40px;
+}
+
+.menu_header li {
+    margin-bottom: 25px;
+}
+
+.menu_header a {
+    text-decoration: none;
+    color: #C8AA6E;
+    font-size: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.menu_header a:hover {
+    color: white;
+    transform: translateX(15px); 
+}
+
+.logout-button {
+    background: #C8AA6E;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    margin-left: 40px;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: white;
+    box-shadow: 0 0 10px #C8AA6E;
+}
+
+/* --- MAIN (GESTION DU COMPTE) --- */
+.account-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 100px 20px;
+}
+
+.account-main h1 {
+    color: #050505;
+    font-size: 40px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(200, 170, 110, 0.5);
+}
+
+#account-info {
+    color: #050505;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* --- SECTIONS (MODIFIER & DANGER) --- */
+.gestion-compte, .danger-zone {
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #C8AA6E;
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 4px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.gestion-compte:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    color: #C8AA6E;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.account-main input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #444;
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.account-main input:focus {
+    border-color: #C8AA6E;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-delete {
+    background: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background: #ff4d4d;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+}
+
+/* --- FOOTER --- */
+footer {
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    height: 80px;
+    background: black;
+    border-top: 2px solid #C8AA6E;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 1500;
+}
+
+.logo_footer1 img, .logo_footer2 img {
+    width: 40px; 
+    height: 40px;
+    object-fit: contain;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.logo_footer1 img:hover, .logo_footer2 img:hover {
+    filter: brightness(1.3) drop-shadow(0px 0px 8px #C8AA6E);
+    transform: translateY(-8px) scale(1.1); 
+}
+
+.credit h1 {
+    font-size: 12px;
+    color: #C8AA6E;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- DARK MODE --- */
+body.dark_mode {
+    background-image: none;
+    background-color: #050505;
+}
+
+body.dark_mode .gestion-compte, 
+body.dark_mode .danger-zone {
+    background: #111;
+    border-color: #444;
+}

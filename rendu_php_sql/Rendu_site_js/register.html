@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style4.css">
+</head>
+<body>
+    <header>
+    <div>
+        <img class="logo" src="Images/logo_lol.png" alt="League of legend logo">
+    </div>
+    <!--Permettre de faire une recherche sur le site-->
+    <div class="recherche1">
+         <input type="search" placeholder="Rechercher...">
+    </div>
+    <div class="menu_header">
+        <!--Menu header en forme de liste-->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#Services">Services</a></li>
+                <li><a href="#Contact">Contact</a></li>
+                <li><a href="login.html">Log in</a></li>
+            </ul>
+        </nav>
+    </div>
+    <button class="button"><img src="Images/logo_sombre.png" alt=""></button>
+    <button class="menu_button">☰</button>
+    </header>
+    <div class="message-error">
+        <ul></ul>
+    </div>
+    <div class="message-succes">Formulaire envoyé !</div>
+    <form action="librairie/src/register.php" method="POST" enctype="multipart/form-data">
+        <div>
+            <label for="pseudo">Pseudo</label>
+            <input type="text" name="pseudo" id="pseudo" required>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email">
+        </div>
+        <div>
+            <label for="password">Mot de passe</label>
+            <input type="password" name="password" id="password">
+        </div>
+        <div>
+            <label for="password2">Entrer à nouveau le mot de passe</label>
+            <input type="password" name="password2" id="password2">
+        </div>
+        <button type="submit" class="btn-form">S'inscrire</button>
+    </form>
+    <footer>
+        <div class="logo_footer1">
+            <a href="https://www.linkedin.com/in/mathis-chollet-297717382"><img src="Images/linkedin-logo.webp" alt="Logo LinkedIn"></a>
+        </div>
+        <div class="logo_footer2">
+            <a href="https://www.riotgames.com/en"><img src="Images/logo_riot.png" alt="Logo Riot"></a>
+        </div>
+        <div class="credit">
+            <h1>Site crée par Mathis</h1>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script src="main4.js"></script>
+</body>    
+</html>

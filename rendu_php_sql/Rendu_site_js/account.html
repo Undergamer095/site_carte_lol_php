@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Compte - Riftbound</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<header>
+    <div>
+        <img class="logo" src="Images/logo_lol.png" alt="League of legend logo">
+    </div>
+    <!--Permettre de faire une recherche sur le site-->
+    <div class="recherche1">
+         <input type="search" placeholder="Rechercher...">
+    </div>
+    <div class="menu_header">
+        <!--Menu header en forme de liste-->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#Services">Services</a></li>
+                <li><a href="#Contact">Contact</a></li>
+            </ul>
+            <form action="librairie/src/logout.php" method="POST" class="logout-form">
+                    <button type="submit" class="logout-button">Se deconnecter</button>
+                </form>
+        </nav>
+    </div>
+    <button class="button"><img src="Images/logo_sombre.png" alt=""></button>
+    <button class="menu_button">☰</button>
+    </header>
+
+    <main class="account-main">
+        <h1>Gestion du compte</h1>
+        
+        <div id="account-info"></div>
+
+        <section class="gestion-compte">
+            <h2>Modifier mon pseudo</h2>
+            <form action="librairie/src/update.php" method="POST">
+                <input type="text" name="new_pseudo" placeholder="Nouveau pseudo" required>
+                <button type="submit" class="logout-button">Mettre à jour</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="danger-zone">
+            <h2>Zone de danger</h2>
+            <form action="librairie/src/delete.php" method="POST" onsubmit="return confirm('Attention ! Cette action est irréversible. Supprimer le compte ?');">
+                <button type="submit" class="btn-delete">
+                    Supprimer définitivement mon compte
+                </button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="logo_footer1">
+            <a href="https://www.linkedin.com/in/mathis-chollet-297717382"><img src="Images/linkedin-logo.webp" alt="Logo LinkedIn"></a>
+        </div>
+        <div class="logo_footer2">
+            <a href="https://www.riotgames.com/en"><img src="Images/logo_riot.png" alt="Logo Riot"></a>
+        </div>
+        <div class="credit">
+            <h1>Site crée par Mathis</h1>
+        </div>
+    </footer>
+</body>
+<script src="main.js"></script>
+<script>
+        // Vérification de la session
+        fetch('librairie/src/get_user.php')
+        .then(response => response.json())
+        .then(data => {
+            if(data.pseudo) {
+                document.getElementById('account-info').innerHTML = `Utilisateur actuel : <strong>${data.pseudo}</strong>`;
+            } else {
+                window.location.href = "index.html";
+            }
+        })
+        .catch(error => console.error('Erreur de session:', error));
+    </script>
+</html>
